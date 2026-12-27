@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 
-/** App scelta per il doppio click, e avvio di un'app dal nome del pacchetto. */
+/** The app chosen for the double click, and launching an app by package name. */
 final class Target {
     private static final String KEY = "package";
 

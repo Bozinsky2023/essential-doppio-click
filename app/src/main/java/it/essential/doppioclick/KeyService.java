@@ -5,12 +5,12 @@ import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 
 /**
- * Riconosce il doppio click del pulsante Essential.
- * Android riattiva da solo il servizio dopo ogni riavvio, finché resta acceso
- * nelle impostazioni di accessibilità.
+ * Detects a double click of the Essential key.
+ * Android turns the service back on by itself after every reboot, as long as it stays enabled
+ * in the accessibility settings.
  */
 public class KeyService extends AccessibilityService {
-    /** Il pulsante non ha un keyCode Android: si riconosce dal codice hardware. */
+    /** The key has no Android keyCode: it is recognised by its hardware code. */
     private static final int ESSENTIAL_SCAN_CODE = 250;
     private static final long DOUBLE_CLICK_MS = 500;
 
@@ -29,7 +29,7 @@ public class KeyService extends AccessibilityService {
                 lastDown = now;
             }
         }
-        return false; // nessun tasto viene bloccato
+        return false; // no key is ever blocked
     }
 
     @Override

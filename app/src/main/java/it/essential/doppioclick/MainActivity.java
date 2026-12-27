@@ -1,6 +1,9 @@
 package it.essential.doppioclick;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -68,13 +71,15 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.accessibility).setOnClickListener(
                 v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        findViewById(R.id.free).setOnClickListener(v -> chooseFree());
+        findViewById(R.id.restore).setOnClickListener(v -> showResult(EssentialKey.restore(this)));
         findViewById(R.id.launch).setOnClickListener(v -> {
             if (!Target.launch(this, typed())) toast(getString(R.string.not_found));
         });
         findViewById(R.id.set).setOnClickListener(v -> {
             String pkg = typed();
             if (Target.launchIntent(this, pkg) == null) {
-                toast(getString(R.string.not_found)); // la scelta precedente resta
+                toast(getString(R.string.not_found)); // the previous choice stays
                 return;
             }
             Target.set(this, pkg);
@@ -98,7 +103,64 @@ public class MainActivity extends Activity {
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
     }
 
+    private void chooseFree() {
+        // The last item is "All".
+        int all = EssentialKey.PRESS_TYPES;
+        boolean[] checked = new boolean[all + 1];
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.free_title)
+                .setMultiChoiceItems(R.array.press_types, checked, (dialog, which, on) -> {
+                    ListView items = ((AlertDialog) dialog).getListView();
+                    if (which == all) {
+                        for (int i = 0; i < all; i++) setChecked(items, checked, i, on);
+                    } else {
+                        boolean every = true;
+                        for (int i = 0; i < all; i++) every &= checked[i];
+                        setChecked(items, checked, all, every);
+                    }
+                })
+                .setPositiveButton(R.string.free, (dialog, which) -> {
+                    boolean any = false;
+                    for (boolean on : checked) any |= on;
+                    if (any) showResult(EssentialKey.free(this, checked));
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private static void setChecked(ListView items, boolean[] checked, int position, boolean on) {
+        checked[position] = on;
+        items.setItemChecked(position, on);
+    }
+
+    /** Shows the result: done, or the command that has to be run on a PC. */
+    private void showResult(String command) {
+        showState();
+        if (command.isEmpty()) {
+            toast(getString(R.string.done));
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.command_title)
+                .setMessage(getString(R.string.command_message, command))
+                .setPositiveButton(R.string.copy, (dialog, which) -> getSystemService(
+                        ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("adb", command)))
+                .setNeutralButton(R.string.share, (dialog, which) -> startActivity(
+                        Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                                .putExtra(Intent.EXTRA_TEXT, command), null)))
+                .setNegativeButton(R.string.close, null)
+                .setOnDismissListener(dialog -> showState())
+                .show();
+    }
+
     private void showState() {
+        String[] types = getResources().getStringArray(R.array.press_types);
+        List<String> free = new ArrayList<>();
+        for (int i = 0; i < EssentialKey.PRESS_TYPES; i++) {
+            if (EssentialKey.isFree(this, i)) free.add(types[i]);
+        }
+        ((TextView) findViewById(R.id.freed)).setText(getString(R.string.freed,
+                free.isEmpty() ? getString(R.string.no_press) : TextUtils.join(", ", free)));
         String pkg = Target.get(this);
         ((TextView) findViewById(R.id.current)).setText(
                 getString(R.string.current, pkg.isEmpty() ? getString(R.string.none) : pkg));
