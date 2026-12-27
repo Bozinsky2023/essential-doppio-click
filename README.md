@@ -55,5 +55,10 @@ content is never read. The code may differ on other models: change it in `KeySer
 GitHub Actions builds the APK on every push: **Actions** > latest run > **Artifacts**.
 To build locally you need JDK 17, the Android SDK and Gradle 8.13: `gradle assembleDebug`.
 
-The APK has a debug signature that changes with every GitHub build. To move to a new version,
-uninstall the old one first, then set the app, the service and the permission again.
+From version 1.3 every GitHub build has the same signature, so a new version installs over the old
+one and keeps the chosen app, the service and the permission. To move from 1.2 or earlier, uninstall
+the old version one last time.
+
+The signing key is not in the repository: the workflow reads it from the `SIGNING_KEY` secret, a
+PKCS12 file encoded in Base64. Local builds use the debug key of the PC, so they do not install over
+the GitHub ones.
