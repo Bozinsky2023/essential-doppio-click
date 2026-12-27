@@ -28,6 +28,14 @@ jobs:
             exit 1
           fi
           printf '%s' "$SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/signing.p12"
+          # Fingerprint of the key file, to detect a secret that was not pasted correctly.
+          expected=78ab75e29d31bbbe9bb48fd777618c4d6287c5b6ef17911fefd97abc67bb711f
+          actual=$(sha256sum "$RUNNER_TEMP/signing.p12" | cut -d ' ' -f 1)
+          if [ "$actual" != "$expected" ]; then
+            size=$(stat -c %s "$RUNNER_TEMP/signing.p12")
+            echo "::error::SIGNING_KEY does not match the original key file ($size bytes instead of 3222)"
+            exit 1
+          fi
           echo "SIGNING_KEY_FILE=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
       - run: gradle --no-daemon lintDebug assembleDebug
       - name: Show the APK signature
