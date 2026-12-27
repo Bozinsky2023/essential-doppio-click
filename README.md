@@ -1,5 +1,18 @@
 # Essential doppio click
 
+## English
+
+Android app for Nothing phones: double-click the Essential button to open the app you choose.
+Pick any installed app from the list or type its package name, for example `com.android.settings`.
+It needs no Shizuku, root or PC, asks for no network permission and writes no logs.
+
+It uses an accessibility service, which you turn on once; Android starts it again after each
+reboot, when you unlock the phone. The service only looks for two presses of the Essential button
+within 500 ms (hardware key code 250, Nothing Phone (4a)) and does not read the screen. The app's
+interface is in Italian.
+
+## Italiano
+
 App Android per telefoni Nothing: un doppio click del pulsante Essential apre l'app che scegli.
 Non usa Shizuku, root o PC, non chiede permessi di rete e non crea log.
 
