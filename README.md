@@ -62,3 +62,20 @@ the old version one last time.
 The signing key is not in the repository: the workflow reads it from the `SIGNING_KEY` secret, a
 PKCS12 file encoded in Base64. Local builds use the debug key of the PC, so they do not install over
 the GitHub ones.
+
+# Dot calendar
+
+A second app in this repository (folder `calendar`): a home screen widget with the month and the next
+events, in the style of Nothing OS. It needs Android 12 or later.
+
+1. On the phone, add the Hotmail account in the system settings and turn on calendar sync. The events
+   must be visible in the phone calendar app.
+2. Install the `dot-calendar` APK from **Actions** > latest run > **Artifacts** and open the app.
+3. Allow the calendar, check that the Hotmail calendar is in the list and tap **Add the widget**.
+
+The widget shows every calendar turned on in the calendar app, and refreshes when one changes and at
+midnight. Resize it down to 2x2 for today and the next event only. It only reads the calendar and has
+no network permission: Android does the sync.
+
+The font is [Doto](https://github.com/oliverlalan/Doto), under the SIL Open Font License
+(`calendar/licenses/Doto-OFL.txt`).

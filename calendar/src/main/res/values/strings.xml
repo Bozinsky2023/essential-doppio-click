@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dot calendar</string>
+    <string name="widget_description">Month and next events from the phone calendar</string>
+    <string name="all_day">TODAY</string>
+    <string name="no_events">No upcoming events</string>
+    <string name="allow">Tap to allow the calendar</string>
+    <string name="previous">Previous month</string>
+    <string name="next">Next month</string>
+    <string name="permission_off">The app needs to read the phone calendar to show your events.</string>
+    <string name="permission">Allow the calendar</string>
+    <string name="permission_settings">Android no longer asks: turn on Calendar in the app permissions.</string>
+    <string name="calendars">Calendars found on the phone:\n\n%1$s\n\nThe widget shows the ones turned on in the calendar app.</string>
+    <string name="no_calendars">No calendar found. Add your Hotmail account in the phone settings and turn on calendar sync.</string>
+    <string name="add">Add the widget</string>
+    <string name="accounts">Open sync settings</string>
+    <string name="hidden">%1$s (hidden)</string>
+    <plurals name="events">
+        <item quantity="one">%d event</item>
+        <item quantity="other">%d events</item>
+    </plurals>
+</resources>

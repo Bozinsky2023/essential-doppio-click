@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calendario a punti</string>
+    <string name="widget_description">Mese e prossimi eventi dal calendario del telefono</string>
+    <string name="all_day">OGGI</string>
+    <string name="no_events">Nessun evento in arrivo</string>
+    <string name="allow">Tocca per consentire il calendario</string>
+    <string name="previous">Mese precedente</string>
+    <string name="next">Mese successivo</string>
+    <string name="permission_off">L’app deve leggere il calendario del telefono per mostrare i tuoi eventi.</string>
+    <string name="permission">Consenti il calendario</string>
+    <string name="permission_settings">Android non lo chiede più: attiva Calendario nelle autorizzazioni dell’app.</string>
+    <string name="calendars">Calendari trovati sul telefono:\n\n%1$s\n\nIl widget mostra quelli attivi nell’app calendario.</string>
+    <string name="no_calendars">Nessun calendario trovato. Aggiungi l’account Hotmail nelle impostazioni del telefono e attiva la sincronizzazione del calendario.</string>
+    <string name="add">Aggiungi il widget</string>
+    <string name="accounts">Apri le impostazioni di sincronizzazione</string>
+    <string name="hidden">%1$s (nascosto)</string>
+    <plurals name="events">
+        <item quantity="one">%d evento</item>
+        <item quantity="many">%d eventi</item>
+        <item quantity="other">%d eventi</item>
+    </plurals>
+</resources>

@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Path of the fixed signing key, set by the GitHub workflow. Without it, the local debug key is used.
+def signingKey = System.getenv('SIGNING_KEY_FILE')
+
+android {
+    namespace 'it.essential.calendar'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'it.essential.calendar'
+        minSdk 31
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    if (signingKey) {
+        // The password is not a secret: the key file itself is, and it stays out of the repository.
+        def storePass = 'android'
+        def store = java.security.KeyStore.getInstance('PKCS12')
+        file(signingKey).withInputStream { store.load(it, storePass.toCharArray()) }
+
+        signingConfigs {
+            debug {
+                storeFile file(signingKey)
+                storeType 'PKCS12'
+                storePassword storePass
+                keyAlias store.aliases().nextElement()
+                keyPassword storePass
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
