@@ -1,4 +1,4 @@
-name: Compila APK
+name: Build APK
 
 on:
   push:
@@ -22,6 +22,6 @@ jobs:
       - run: gradle --no-daemon lintDebug assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: essential-doppio-click
+          name: essential-double-click
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
