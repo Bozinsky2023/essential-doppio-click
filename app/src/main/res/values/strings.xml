@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Essential doppio click</string>
+    <string name="service_description">Apre l\'app scelta con un doppio click del pulsante Essential. Non legge il contenuto dello schermo e non registra nulla.</string>
+    <string name="service_on">Servizio attivo. Resta attivo anche dopo il riavvio.</string>
+    <string name="service_off">Servizio non attivo: accendi «Essential doppio click» nelle impostazioni di accessibilità.</string>
+    <string name="open_accessibility">Apri impostazioni accessibilità</string>
+    <string name="current">Doppio click apre: %1$s</string>
+    <string name="none">nessuna app</string>
+    <string name="hint">Nome del pacchetto, ad es. com.android.settings</string>
+    <string name="launch">Avvia ora</string>
+    <string name="set">Imposta doppio click</string>
+    <string name="not_found">App non trovata o non avviabile</string>
+    <string name="saved">Impostato: %1$s</string>
+</resources>
