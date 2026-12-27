@@ -42,16 +42,8 @@ jobs:
         run: |
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           "$tools/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
-          "$tools/apksigner" verify --print-certs calendar/build/outputs/apk/debug/calendar-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: essential-double-click
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dot-calendar
-          path: calendar/build/outputs/apk/debug/calendar-debug.apk
-          if-no-files-found: error
-      # Last, so that a failed download of the test libraries does not hold back the APKs.
-      - run: gradle --no-daemon testDebugUnitTest

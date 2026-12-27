@@ -14,4 +14,3 @@ dependencyResolutionManagement {
 }
 rootProject.name = 'essential-double-click'
 include ':app'
-include ':calendar'
