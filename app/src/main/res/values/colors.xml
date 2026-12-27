@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="icon_background">#111111</color>
+    <color name="icon_background_top">#252529</color>
+    <color name="icon_background_middle">#0F0F10</color>
+    <color name="icon_background_bottom">#000000</color>
 </resources>
