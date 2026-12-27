@@ -4,10 +4,29 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M42,54m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
-    <path
-        android:fillColor="#D71921"
-        android:pathData="M66,54m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <!-- Drawn on a 256px grid, scaled so the 236px badge fills the visible 72dp. -->
+    <group
+        android:scaleX="0.305"
+        android:scaleY="0.305"
+        android:translateX="14.96"
+        android:translateY="14.96">
+        <!-- Phone outline -->
+        <path
+            android:pathData="M104.35,70.25h47.3a13.75,13.75 0,0 1,13.75 13.75v88a13.75,13.75 0,0 1,-13.75 13.75h-47.3a13.75,13.75 0,0 1,-13.75 -13.75v-88a13.75,13.75 0,0 1,13.75 -13.75z"
+            android:strokeWidth="8.5"
+            android:strokeColor="#FFFFFF" />
+        <!-- Speaker -->
+        <path
+            android:pathData="M119.5,85.5h17"
+            android:strokeWidth="9"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round" />
+        <!-- Essential Key, with a thin dark gap around it -->
+        <path
+            android:fillColor="#171719"
+            android:pathData="M72.7,104a16.3,16.3 0,1 1,32.6 0a16.3,16.3 0,1 1,-32.6 0z" />
+        <path
+            android:fillColor="#FF2D37"
+            android:pathData="M73.4,104a15.6,15.6 0,1 1,31.2 0a15.6,15.6 0,1 1,-31.2 0z" />
+    </group>
 </vector>
