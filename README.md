@@ -1,45 +1,59 @@
-# Essential doppio click
+# Essential double click
 
-## English
+Android app for Nothing phones: double-click the Essential key to open the app you choose.
+It can also free the key from its default Nothing OS functions. It needs no Shizuku or root,
+asks for no network permission and writes no logs.
 
-Android app for Nothing phones: double-click the Essential button to open the app you choose.
-Pick any installed app from the list or type its package name, for example `com.android.settings`.
-It needs no Shizuku, root or PC, asks for no network permission and writes no logs.
+## Usage
 
-It uses an accessibility service, which you turn on once; Android starts it again after each
-reboot, when you unlock the phone. The service only looks for two presses of the Essential button
-within 500 ms (hardware key code 250, Nothing Phone (4a)) and does not read the screen. The app's
-interface is in Italian.
+1. Install the APK and open **Essential double click**.
+2. Tap **Free the key** and pick the presses to free: single, double, triple, long or all.
+   If a step has to run on a PC, the app shows the exact `adb` command to copy or share.
+3. Pick an app from the list or type its package name, for example `com.android.settings`.
+4. **Open now** opens it straight away, **Set double click** assigns it to the key.
+5. Tap **Open accessibility settings** and turn the service on. You do this once: Android turns it
+   back on after every reboot, when you unlock the phone.
 
-## Italiano
+If Android blocks the switch with "Restricted setting": Settings > Apps > Essential double click >
+top-right menu > Allow restricted settings.
 
-App Android per telefoni Nothing: un doppio click del pulsante Essential apre l'app che scegli.
-Non usa Shizuku, root o PC, non chiede permessi di rete e non crea log.
+## Freeing the key
 
-## Uso
+Nothing OS uses the key in two places:
 
-1. Installa l'APK e apri **Essential doppio click**.
-2. Scegli un'app dall'elenco o scrivi il nome del pacchetto, ad esempio `com.android.settings`.
-3. **Avvia ora** la apre subito, **Imposta doppio click** la assegna al pulsante.
-4. Tocca **Apri impostazioni accessibilità** e accendi il servizio. Va fatto una volta sola:
-   Android lo riattiva dopo ogni riavvio, allo sblocco del telefono.
+| Function | Presses | How it is freed |
+| --- | --- | --- |
+| Essential Voice, while the keyboard is open | double, long | one setting each, changed by the app |
+| Essential Recorder, in every other case | all | the package is removed for the user, from a PC |
 
-Se Android blocca l'interruttore con «Impostazione con restrizioni»: Impostazioni > App >
-Essential doppio click > menu in alto a destra > Consenti impostazioni con restrizioni.
+- The app can change the two voice settings only with `WRITE_SECURE_SETTINGS`, which has to be
+  granted once from a PC. The command shown by the app includes it.
+- Essential Recorder receives every press and tells the gestures apart by itself, so it cannot be
+  freed for one press type only: removing it frees all of them, whichever you pick.
+- The app assigns only the double click. The other freed presses do nothing.
 
-## Come funziona
+The full command, for **All**:
 
-Un servizio di accessibilità riceve i tasti fisici e cerca due pressioni entro 500 ms del
-tasto con codice hardware 250 (Nothing Phone (4a)). Gli altri tasti passano invariati e il
-contenuto dello schermo non viene letto. Su altri modelli il codice può essere diverso: si cambia in
-`KeyService.java`.
+```
+adb shell "pm grant it.essential.doppioclick android.permission.WRITE_SECURE_SETTINGS; settings put secure nt_essential_voice_action_double_click 2; settings put secure nt_essential_voice_action_hold 2; pm uninstall --user 0 com.nothing.ntessentialrecorder"
+```
 
-La funzione originale del pulsante va disattivata a parte, altrimenti può aprirsi anche quella.
+**Restore defaults** undoes it. Essential Recorder stays on the system partition and comes back with:
 
-## Compilazione
+```
+adb shell "cmd package install-existing com.nothing.ntessentialrecorder"
+```
 
-GitHub Actions compila l'APK a ogni push: **Actions** > ultima esecuzione > **Artifacts**.
-In locale servono JDK 17, Android SDK e Gradle 8.13: `gradle assembleDebug`.
+## How it works
 
-L'APK ha una firma di debug che cambia a ogni compilazione su GitHub: per passare a una nuova
-versione va prima disinstallata la precedente, e l'app da aprire va reimpostata.
+An accessibility service receives the hardware keys and looks for two presses within 500 ms of the
+key with hardware code 250 (Nothing Phone (4a)). Other keys pass through unchanged and the screen
+content is never read. The code may differ on other models: change it in `KeyService.java`.
+
+## Building
+
+GitHub Actions builds the APK on every push: **Actions** > latest run > **Artifacts**.
+To build locally you need JDK 17, the Android SDK and Gradle 8.13: `gradle assembleDebug`.
+
+The APK has a debug signature that changes with every GitHub build. To move to a new version,
+uninstall the old one first, then set the app, the service and the permission again.
