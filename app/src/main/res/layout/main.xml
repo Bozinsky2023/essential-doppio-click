@@ -12,6 +12,32 @@
         android:padding="16dp">
 
         <TextView
+            android:id="@+id/freed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/free"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/free_title" />
+
+            <Button
+                android:id="@+id/restore"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/restore" />
+        </LinearLayout>
+
+        <TextView
             android:id="@+id/current"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
