@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+// Path of the fixed signing key, set by the GitHub workflow. Without it, the local debug key is used.
+def signingKey = System.getenv('SIGNING_KEY_FILE')
+
 android {
     namespace 'it.essential.doppioclick'
     compileSdk 36
@@ -10,8 +13,25 @@ android {
         applicationId 'it.essential.doppioclick'
         minSdk 29
         targetSdk 36
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
+    }
+
+    if (signingKey) {
+        // The password is not a secret: the key file itself is, and it stays out of the repository.
+        def storePass = 'android'
+        def store = java.security.KeyStore.getInstance('PKCS12')
+        file(signingKey).withInputStream { store.load(it, storePass.toCharArray()) }
+
+        signingConfigs {
+            debug {
+                storeFile file(signingKey)
+                storeType 'PKCS12'
+                storePassword storePass
+                keyAlias store.aliases().nextElement()
+                keyPassword storePass
+            }
+        }
     }
 
     compileOptions {
