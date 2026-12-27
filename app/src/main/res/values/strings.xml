@@ -1,15 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Essential doppio click</string>
-    <string name="service_description">Apre l\'app scelta con un doppio click del pulsante Essential. Non legge il contenuto dello schermo e non registra nulla.</string>
-    <string name="service_on">Servizio attivo. Resta attivo anche dopo il riavvio.</string>
-    <string name="service_off">Servizio non attivo: accendi «Essential doppio click» nelle impostazioni di accessibilità.</string>
-    <string name="open_accessibility">Apri impostazioni accessibilità</string>
-    <string name="current">Doppio click apre: %1$s</string>
-    <string name="none">nessuna app</string>
-    <string name="hint">Nome del pacchetto, ad es. com.android.settings</string>
-    <string name="launch">Avvia ora</string>
-    <string name="set">Imposta doppio click</string>
-    <string name="not_found">App non trovata o non avviabile</string>
-    <string name="saved">Impostato: %1$s</string>
+    <string name="app_name">Essential double click</string>
+    <string name="service_description">Opens the app you choose with a double click of the Essential key. It does not read the screen and records nothing.</string>
+    <string name="service_on">Service on. It stays on after a reboot.</string>
+    <string name="service_off">Service off: turn on “Essential double click” in the accessibility settings.</string>
+    <string name="open_accessibility">Open accessibility settings</string>
+    <string name="current">Double click opens: %1$s</string>
+    <string name="none">no app</string>
+    <string name="hint">Package name, e.g. com.android.settings</string>
+    <string name="launch">Open now</string>
+    <string name="set">Set double click</string>
+    <string name="not_found">App not found or cannot be opened</string>
+    <string name="saved">Set: %1$s</string>
+
+    <string-array name="press_types">
+        <item>Single press</item>
+        <item>Double press</item>
+        <item>Triple press</item>
+        <item>Long press</item>
+        <item>All</item>
+    </string-array>
+    <string name="freed">Free from default functions: %1$s</string>
+    <string name="no_press">none</string>
+    <string name="free_title">Free the key</string>
+    <string name="free">Free</string>
+    <string name="restore">Restore defaults</string>
+    <string name="done">Done</string>
+    <string name="command_title">One step on a PC</string>
+    <string name="command_message">Android does not let an app do this part. Connect the phone with USB debugging on and run:\n\n%1$s\n\nEssential Recorder handles every press together, so removing or restoring it affects all press types.</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="close">Close</string>
 </resources>
